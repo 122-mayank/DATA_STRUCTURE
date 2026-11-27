@@ -1,36 +1,38 @@
-#include<iostream>
+// Operator Overloading
+#include<bits/stdc++.h>
 using namespace std;
 
-class B{
-    public:
-    int a;
-    int b;
+class Number{
 
     public:
-    int add(){
-        return a+b;
+    int value;
+
+    Number(int value){
+        this -> value = value;
     }
 
-    void operator+ ( B &obj){
+    Number operator+(Number obj){
 
-        // int value1 = this->a;
-        // int value2 = obj.a;
-        // cout <<"output "<< value2-value1<<endl;
+        // this -> represents the n1 
+        // obj -> represents the n2
+
+        Number temp(0);
+
+        temp.value = this -> value + obj.value;
+
+        return temp;
     }
 
-    void operator() (){
-        cout <<"main bracket hu: "<< this->a<<endl;
-    }
 };
 
 int main(){
 
-    B obj1 , obj2;
-    obj1.a = 4;
-    obj2.a = 7;
+    Number n1(10);
+    Number n2(20);
 
-  
-   obj1();
+    Number n3 = n1 + n2; // internally act like as : n3 = n1.operator+(n2)
+
+    cout << "Sum: " << n3.value << endl;
 
     return 0;
 }
